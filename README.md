@@ -20,9 +20,9 @@ Claude Code ile kurulacak altı adımlık bir düzen: **tek araç, kısa kural d
 - `kurallar/rapor.md`, `kurallar/kod.md`: iş türüne göre okunan kısa kurallar.
 - `hafiza/`: modelin dünü hatırlaması için üç katman. Genel bilgi, proje bilgisi, müşteri bilgisi ayrı durur. `NASIL.md` karar sorusunu ve kurulumu anlatır.
 - `kanca/baglam_uyari.py`: bağlam eşiği aşılınca uyaran Claude Code kancası. Hiçbir şeyi durdurmaz. Ayar için `kanca/AYAR.md`.
-- `devir_notu.md`: oturum bitince doldurulan not. Yeni oturum buradan başlar.
+- `devir_notu.md`: oturum bitince doldurulan not. Yeni oturum buradan başlar. Her oturum en üste kendi kartını açar ve yalnız onu düzenler; böylece aynı klasörde iki araç ya da iki oturum çalışırken biri ötekinin notunu silmez.
 - `hesap_is_tablosu.md`: iş, hesap, araç ve model katmanı tablosu.
-- `olc.py`: kendi oturum kayıtlarından ortalama bağlamı, eşik üstü oranı ve alt ajan açılış yükünü ölçer. Yalnız yerelde okur.
+- `olc.py`: kendi oturum kayıtlarından ortalama bağlamı, eşik üstü oranı ve alt ajan açılış yükünü ölçer. Yalnız yerelde okur. `--hafiza hafiza` ile indeksleri denetler: dosyası silinmiş kayıt, 150 karakteri aşan satır, indekse girmemiş kayıt. Bu denetim oturum kaydı okumaz, her araçta çalışır.
 - `KARNE.md`: altı ölçülük karne. Kitin asıl çıktısı budur.
 
 ## Kurulum
@@ -51,7 +51,7 @@ Kurallar ve hafıza talimatı tek dosyada, `AGENTS.md` içinde. Hafızanın kend
 
 `AGENTS.md` yanına ayrıca dolu bir `CLAUDE.md` koyma. Claude Code o zaman `AGENTS.md`'yi okumaz ve iki kural dosyası ayrışır.
 
-Yalnız Claude Code'a bağlı iki parça var. Kanca (`kanca/baglam_uyari.py`) Claude Code'un kanca düzenini kullanır. `olc.py` de Claude Code oturum kayıtlarını okur. Öteki araçlarda kurallar ve hafıza çalışır, bu ikisi çalışmaz.
+Yalnız Claude Code'a bağlı iki parça var. Kanca (`kanca/baglam_uyari.py`) Claude Code'un kanca düzenini kullanır. `olc.py`'nin bağlam ölçümü de Claude Code oturum kayıtlarını okur; `--hafiza` denetimi her araçta çalışır. Öteki araçlarda kurallar ve hafıza çalışır, kanca ve bağlam ölçümü çalışmaz.
 
 ## Karne
 

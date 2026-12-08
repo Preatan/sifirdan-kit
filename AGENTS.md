@@ -23,6 +23,8 @@ Bu dosya her oturumda yüklenir, bu yüzden kısa tutulur. Ayrıntı ayrı dosya
 ## Hafıza
 
 Hafıza kuralları `hafiza/NASIL.md` içinde. İşe başlamadan önce `hafiza/genel/INDEKS.md` ve ilgili projenin indeksini oku.
+- **Düzeltildiğinde hemen yaz.** Kullanıcı seni düzeltirse ("bunu böyle yapma") oturumun bitmesini bekleme, hemen hafızaya yaz. Yeri `hafiza/NASIL.md` içindeki karar sorusuyla seçilir. Geçici bir isteği kalıcı kurala çevirme.
+- Oturum sonunda `devir_notu.md` içine yalnız kendi kartını yaz; başka kartlara dokunma.
 
 ## Yazım
 

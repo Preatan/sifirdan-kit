@@ -25,6 +25,13 @@ Yeni bir bilgiyi kaydederken tek soru sor: **"Bu bilgi başka bir projede de iş
 - Ayrıntı ayrı dosyaya gider, indeks satırı ona bağlanır.
 - İndekse ayrıntı yazma. İndeks uzadıkça model onu okurken bağlamı şişirir.
 - Yeni kayıt ekleyince ilgili `INDEKS.md` dosyasına bir satır ekle, eskiyen kaydı sil ya da düzelt.
+- Haftada bir `python3 olc.py --hafiza hafiza` çalıştır: kırık bağlantı, uzun satır ve indekse girmemiş kayıt sayısını verir.
+
+## Ne zaman yazılır
+
+- Kullanıcı modeli düzelttiğinde, oturumun sonunu beklemeden. Düzeltme unutulursa aynı hata yarın tekrar eder.
+- Bir karar verildiğinde, nedeniyle birlikte.
+- Geçici bir istek ("bu seferlik kısa yaz") kalıcı kural değildir, yazılmaz.
 
 ## Modele indeksi önce okut
 

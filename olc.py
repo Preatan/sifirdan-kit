@@ -4,6 +4,7 @@
 Kullanım:
   python3 olc.py --gun 7
   python3 olc.py --once 2026-11-15:2026-11-21 --sonra 2026-11-23:2026-11-29
+  python3 olc.py --hafiza hafiza     # indeks denetimi; oturum kaydı okumaz, her araçta çalışır
 
 Kayıtlar $CLAUDE_CONFIG_DIR/projects (değişken doluysa) ya da ~/.claude/projects altındaki
 *.jsonl dosyalarından (alt ajanlar dahil) yerelde okunur. Hiçbir şey gönderilmez; dosya yolu ya da konuşma içeriği basılmaz.
@@ -139,6 +140,50 @@ def yaz(baslik, bas, bit, o, dahil_bitis=True):
     print()
 
 
+INDEKS_SINIR = 150
+
+
+def hafiza_denetle(kok):
+    """Her <katman>/INDEKS.md için: işaret ettiği dosya var mı, satır sınırı aşıyor mu, indekste olmayan kayıt var mı."""
+    import re
+    if not os.path.isdir(kok):
+        sys.exit(f"Hata: hafıza klasörü yok: {kok}")
+    katmanlar = sorted(d for d in os.listdir(kok) if os.path.isfile(os.path.join(kok, d, "INDEKS.md")))
+    if not katmanlar:
+        sys.exit(f"Hata: {kok} altında <katman>/INDEKS.md bulunamadı")
+    kirik, uzun, indekssiz, kayit = [], [], [], 0
+    for k in katmanlar:
+        klasor = os.path.join(kok, k)
+        bagli = set()
+        for no, satir in enumerate(open(os.path.join(klasor, "INDEKS.md"), encoding="utf-8"), 1):
+            satir = satir.rstrip("\n")
+            baglar = re.findall(r"\]\(([^)#\s]+)", satir)
+            if not satir.lstrip().startswith("- ") or not baglar:
+                continue
+            kayit += 1
+            if len(satir) > INDEKS_SINIR:
+                uzun.append(f"{k}/INDEKS.md:{no} ({len(satir)} karakter)")
+            for b in baglar:
+                if "://" in b:
+                    continue
+                hedef = os.path.normpath(os.path.join(klasor, b))
+                bagli.add(hedef)
+                if not os.path.isfile(hedef):
+                    kirik.append(f"{k}/INDEKS.md:{no} -> {b}")
+        for d in sorted(os.listdir(klasor)):
+            yol = os.path.normpath(os.path.join(klasor, d))
+            if d.endswith(".md") and d != "INDEKS.md" and yol not in bagli:
+                indekssiz.append(f"{k}/{d}")
+    print(f"## Hafıza denetimi: {kok}")
+    print(f"- katman: {len(katmanlar)} ({', '.join(katmanlar)}), indeks kaydı: {kayit}")
+    for ad, liste in (("kırık bağlantı", kirik), (f"{INDEKS_SINIR} karakteri aşan satır", uzun), ("indekste olmayan kayıt", indekssiz)):
+        print(f"- {ad}: {len(liste)}")
+        for x in liste:
+            print(f"    {x}")
+    print(f"KARNE: kırık bağlantı {len(kirik)}, uzun satır {len(uzun)}, indekssiz kayıt {len(indekssiz)}")
+    return 1 if kirik else 0
+
+
 def karne_satiri(etiket, o):
     return f"{etiket}: ortalama bağlam {sayi(o['ort'])}, 300K üstü oran {o['o300']}"
 
@@ -148,7 +193,12 @@ def main():
     p.add_argument("--gun", type=int, default=None, help="son N gün (varsayılan 7)")
     p.add_argument("--once", help="YYYY-AA-GG:YYYY-AA-GG")
     p.add_argument("--sonra", help="YYYY-AA-GG:YYYY-AA-GG")
+    p.add_argument("--hafiza", metavar="KLASOR", help="hafıza indekslerini denetle (ör. hafiza); oturum kaydı okumaz")
     a = p.parse_args()
+    if a.hafiza:
+        if a.gun is not None or a.once or a.sonra:
+            p.error("--hafiza tek başına kullanılır")
+        sys.exit(hafiza_denetle(a.hafiza))
     if a.gun is not None and a.gun < 1:
         p.error("--gun en az 1 olmalı")
     if bool(a.once) != bool(a.sonra):
