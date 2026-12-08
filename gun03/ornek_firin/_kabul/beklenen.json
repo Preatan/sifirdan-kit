@@ -1,0 +1,114 @@
+{
+  "atlanan_satir": 20,
+  "haftalar": {
+    "2026-W47": {
+      "siparis_sayisi": 66,
+      "iptal_sayisi": 3,
+      "ciro_kdv_dahil_kurus": 9272600,
+      "ciro_kdv_haric_kurus": 8594111,
+      "indirim_kurus": 0,
+      "teslimat_kurus": 0,
+      "en_cok_satan": [
+        {
+          "kod": "SIMIT",
+          "adet": 708
+        },
+        {
+          "kod": "KURABIYE",
+          "adet": 464
+        },
+        {
+          "kod": "POGACA",
+          "adet": 417
+        }
+      ],
+      "subeler": {
+        "MERKEZ": {
+          "siparis_sayisi": 33,
+          "ciro_kdv_dahil_kurus": 4944000
+        },
+        "CARSI": {
+          "siparis_sayisi": 21,
+          "ciro_kdv_dahil_kurus": 2843600
+        },
+        "SAHIL": {
+          "siparis_sayisi": 12,
+          "ciro_kdv_dahil_kurus": 1485000
+        }
+      }
+    },
+    "2026-W48": {
+      "siparis_sayisi": 66,
+      "iptal_sayisi": 3,
+      "ciro_kdv_dahil_kurus": 8352500,
+      "ciro_kdv_haric_kurus": 7761039,
+      "indirim_kurus": 0,
+      "teslimat_kurus": 0,
+      "en_cok_satan": [
+        {
+          "kod": "EKMEK",
+          "adet": 672
+        },
+        {
+          "kod": "SIMIT",
+          "adet": 449
+        },
+        {
+          "kod": "KURABIYE",
+          "adet": 386
+        }
+      ],
+      "subeler": {
+        "MERKEZ": {
+          "siparis_sayisi": 30,
+          "ciro_kdv_dahil_kurus": 3413650
+        },
+        "CARSI": {
+          "siparis_sayisi": 19,
+          "ciro_kdv_dahil_kurus": 2576250
+        },
+        "SAHIL": {
+          "siparis_sayisi": 17,
+          "ciro_kdv_dahil_kurus": 2362600
+        }
+      }
+    },
+    "2026-W49": {
+      "siparis_sayisi": 59,
+      "iptal_sayisi": 5,
+      "ciro_kdv_dahil_kurus": 10379400,
+      "ciro_kdv_haric_kurus": 9580126,
+      "indirim_kurus": 0,
+      "teslimat_kurus": 0,
+      "en_cok_satan": [
+        {
+          "kod": "KURABIYE",
+          "adet": 618
+        },
+        {
+          "kod": "ACMA",
+          "adet": 518
+        },
+        {
+          "kod": "POGACA",
+          "adet": 447
+        }
+      ],
+      "subeler": {
+        "MERKEZ": {
+          "siparis_sayisi": 25,
+          "ciro_kdv_dahil_kurus": 4431100
+        },
+        "CARSI": {
+          "siparis_sayisi": 20,
+          "ciro_kdv_dahil_kurus": 4157800
+        },
+        "SAHIL": {
+          "siparis_sayisi": 14,
+          "ciro_kdv_dahil_kurus": 1790500
+        }
+      }
+    }
+  },
+  "gercek_satir": 391
+}

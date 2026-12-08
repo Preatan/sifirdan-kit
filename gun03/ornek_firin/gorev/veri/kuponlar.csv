@@ -1,0 +1,6 @@
+kod,tur,deger,min_kurus,son_tarih,tek_kullanim
+KIS10,yuzde,10,20000,2026-12-31,0
+HOSGELDIN,tutar,2500,0,2026-12-31,1
+ESKI20,yuzde,20,0,2026-12-09,0
+BUYUK100,tutar,10000,0,2026-12-31,0
+YARIM,yuzde,33,0,2026-12-31,0
