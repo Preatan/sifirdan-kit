@@ -28,9 +28,9 @@ Yeni bir bilgiyi kaydederken tek soru sor: **"Bu bilgi başka bir projede de iş
 
 ## Modele indeksi önce okut
 
-İşe başlarken model önce indeksleri okur, yalnız ilgili kaydı açar. Bunu `CLAUDE.md` içine yazarsan her oturumda kendiliğinden olur.
+İşe başlarken model önce indeksleri okur, yalnız ilgili kaydı açar. Bunu `AGENTS.md` içine yazarsan her oturumda, hangi araçla açarsan aç, kendiliğinden olur.
 
-## CLAUDE.md'ye eklenecek satırlar
+## AGENTS.md'ye eklenecek satırlar
 
 ```
 ## Hafıza
@@ -42,4 +42,4 @@ Yeni bir bilgiyi kaydederken tek soru sor: **"Bu bilgi başka bir projede de iş
 
 ## Doğrulama
 
-Yeni bir oturum aç ve sor: "Dün nerede kaldık?" Model `devir_notu.md` ve indeksten doğru cevabı veriyorsa düzen çalışıyor demektir. Vermiyorsa indeks eksik ya da talimat CLAUDE.md içinde yok.
+Yeni bir oturum aç ve sor: "Dün nerede kaldık?" Model `devir_notu.md` ve indeksten doğru cevabı veriyorsa düzen çalışıyor demektir. Vermiyorsa indeks eksik ya da talimat AGENTS.md içinde yok. Aynı soruyu kullandığın ikinci araçta da sor: hafıza dosyalarda olduğu için cevap aynı gelmeli.
